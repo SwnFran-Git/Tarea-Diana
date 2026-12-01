@@ -22,7 +22,7 @@ from views.empleado_reporte_view import EmpleadoReporteView
 
 
 
-#from views.dashboard_view import DashboardView
+from views.dashboard_view import DashboardView
 
 
 
@@ -123,7 +123,7 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
 
 
-        #self.action_dashboard.triggered.connect(self._abrir_dashboard)
+        self.action_dashboard.triggered.connect(self._abrir_dashboard)
 
         self.action_reporte_empleados.triggered.connect(self._abrir_reporte_empleados)
 
@@ -256,31 +256,31 @@ class MainWindow(QMainWindow, Ui_MainWindow):
 
 
 
-    #def _abrir_dashboard(self):
+    def _abrir_dashboard(self):
 
 
 
-        #if self._ventana_dashboard is None or not self._ventana_dashboard.isVisible():
+        if self._ventana_dashboard is None or not self._ventana_dashboard.isVisible():
 
 
 
-            #self._ventana_dashboard = DashboardView()
+            self._ventana_dashboard = DashboardView()
 
 
 
-            #self._ventana_dashboard.show()
+            self._ventana_dashboard.show()
 
 
 
-        #else:
+        else:
 
 
 
-            #self._ventana_dashboard.activateWindow()
+            self._ventana_dashboard.activateWindow()
 
 
 
-            #self._ventana_dashboard.raise_()
+            self._ventana_dashboard.raise_()
     
     def _abrir_reporte_empleados(self):
         """Despliega la ventana de Consultas y Reportes manteniendo instancia única."""
@@ -295,3 +295,5 @@ class MainWindow(QMainWindow, Ui_MainWindow):
         else:
             self._ventana_reporte_empleados.activateWindow()
             self._ventana_reporte_empleados.raise_()
+    
+    

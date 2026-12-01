@@ -24,7 +24,8 @@ class Ui_Form(object):
     def setupUi(self, Form):
         if not Form.objectName():
             Form.setObjectName(u"Form")
-        Form.resize(980, 560)
+        Form.resize(889, 560)
+        Form.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
         self.verticalLayout = QVBoxLayout(Form)
         self.verticalLayout.setObjectName(u"verticalLayout")
         self.grp_filtros = QGroupBox(Form)
@@ -74,6 +75,13 @@ class Ui_Form(object):
 
         self.verticalLayout.addWidget(self.grp_filtros)
 
+        self.btn_exportar = QPushButton(Form)
+        self.btn_exportar.setObjectName(u"btn_exportar")
+        self.btn_exportar.setMinimumSize(QSize(42, 36))
+        self.btn_exportar.setMaximumSize(QSize(42, 36))
+
+        self.verticalLayout.addWidget(self.btn_exportar, 0, Qt.AlignmentFlag.AlignRight)
+
         self.tbl_reporte = QTableWidget(Form)
         if (self.tbl_reporte.columnCount() < 7):
             self.tbl_reporte.setColumnCount(7)
@@ -92,8 +100,8 @@ class Ui_Form(object):
         __qtablewidgetitem6 = QTableWidgetItem()
         self.tbl_reporte.setHorizontalHeaderItem(6, __qtablewidgetitem6)
         self.tbl_reporte.setObjectName(u"tbl_reporte")
-        self.tbl_reporte.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
         self.tbl_reporte.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
+        self.tbl_reporte.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
 
         self.verticalLayout.addWidget(self.tbl_reporte)
 
@@ -134,6 +142,7 @@ class Ui_Form(object):
         self.chk_activos.setText(QCoreApplication.translate("Form", u"Mostrar solo personal activo", None))
         self.txt_buscar.setPlaceholderText(QCoreApplication.translate("Form", u"Buscar por DNI o Apellidos...", None))
         self.btn_limpiar.setText(QCoreApplication.translate("Form", u"Limpiar Filtros", None))
+        self.btn_exportar.setText("")
         ___qtablewidgetitem = self.tbl_reporte.horizontalHeaderItem(0)
         ___qtablewidgetitem.setText(QCoreApplication.translate("Form", u"C\u00f3digo", None))
         ___qtablewidgetitem1 = self.tbl_reporte.horizontalHeaderItem(1)

@@ -223,3 +223,22 @@ class EmpleadoController:
             resultado.append(emp)
 
         return resultado
+    
+    def obtener_estadisticas_dashboard(self, rol_id: int, turno: str, solo_activos: bool) -> dict:
+
+        """
+
+        Traduce el estado booleano del CheckBox (True/False) a entero (1/0)
+
+        y solicita los datos agrupados al DAO.
+
+        """
+
+        activos_int = 1 if solo_activos else 0
+
+        return self._modelo_empleado.obtener_estadisticas_dashboard(
+
+            rol_id, turno, activos_int
+
+        )
+

@@ -226,7 +226,59 @@ class EmpleadoModel:
                 conexion.close()
 
 
+    @staticmethod
 
+    def obtener_estadisticas_dashboard(rol_id: int, turno: str, solo_activos: int) -> dict:
+
+        """
+
+        Ejecuta el SP de agregación y retorna un diccionario con los 6 indicadores:
+
+        total_personal, total_activos, total_inactivos, turno_manana, turno_tarde, turno_noche.
+
+        """
+
+        conexion = None
+
+        cursor = None
+
+        try:
+
+            conexion = ConexionBD.obtener_conexion()
+
+            # dictionary=True hace que MySQL devuelva cada fila como un diccionario {'columna': valor}
+
+            cursor = conexion.cursor(dictionary=True)
+
+
+            parametros = (rol_id, turno, solo_activos)
+
+            cursor.callproc('sp_dashboard_estadisticas_personal', parametros)
+
+
+            for resultado in cursor.stored_results():
+
+                fila = resultado.fetchone()
+
+                return fila if fila else {}
+
+            return {}
+
+        except Exception as error:
+
+            raise BibliotecaException(f"Error en DAO al consultar estadísticas: {error}")
+
+        finally:
+
+            # Regla de oro en producción: cerrar siempre cursor y conexión en finally
+
+            if cursor:
+
+                cursor.close()
+
+            if conexion and conexion.is_connected():
+
+                conexion.close()
 
 
     

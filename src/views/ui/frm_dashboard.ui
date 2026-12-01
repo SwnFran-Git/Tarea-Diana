@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ui version="4.0">
+
+ <class>Form</class>
+
+ <widget class="QWidget" name="Form">
+
+  <property name="geometry">
+
+   <rect><x>0</x><y>0</y><width>960</width><height>580</height></rect>
+
+  </property>
+
+  <property name="windowTitle"><string>Tablero Gerencial de Personal</string></property>
+
+  <layout class="QVBoxLayout" name="verticalLayout">
+
+   <item>
+
+    <layout class="QHBoxLayout" name="hl_header">
+
+     <item>
+
+      <widget class="QLabel" name="lbl_titulo">
+
+       <property name="font"><font><pointsize>14</pointsize><bold>true</bold></font></property>
+
+       <property name="text"><string>Tablero Gerencial y Estadísticas de Personal</string></property>
+
+      </widget>
+
+     </item>
+
+     <item>
+
+      <spacer name="horizontalSpacer">
+
+       <property name="orientation"><enum>Qt::Orientation::Horizontal</enum></property>
+
+       <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+
+      </spacer>
+
+     </item>
+
+     <item><widget class="QPushButton" name="btn_nuevo_tx"><property name="text"><string>+ Registrar Colaborador (TX)</string></property></widget></item>
+
+    </layout>
+
+   </item>
+
+   <item>
+
+    <widget class="QGroupBox" name="grp_filtros">
+
+     <property name="title"><string>Filtros Dinámicos de Segmentación</string></property>
+
+     <layout class="QHBoxLayout" name="hl_filtros">
+
+      <item><widget class="QLabel" name="l1"><property name="text"><string>Rol:</string></property></widget></item>
+
+      <item><widget class="QComboBox" name="cbo_rol"/></item>
+
+      <item><widget class="QLabel" name="l2"><property name="text"><string>Turno:</string></property></widget></item>
+
+      <item>
+
+       <widget class="QComboBox" name="cbo_turno">
+
+        <item><property name="text"><string>TODOS</string></property></item>
+
+        <item><property name="text"><string>Mañana</string></property></item>
+
+        <item><property name="text"><string>Tarde</string></property></item>
+
+        <item><property name="text"><string>Noche</string></property></item>
+
+        <item><property name="text"><string>Completo</string></property></item>
+
+       </widget>
+
+      </item>
+
+      <item><widget class="QCheckBox" name="chk_activos"><property name="text"><string>Mostrar solo personal activo</string></property></widget></item>
+
+     </layout>
+
+    </widget>
+
+   </item>
+
+   <item>
+
+    <layout class="QHBoxLayout" name="hl_kpis">
+
+     <item>
+
+      <widget class="QFrame" name="card_total">
+
+       <property name="frameShape"><enum>QFrame::Shape::StyledPanel</enum></property>
+
+       <layout class="QVBoxLayout" name="vl_k1">
+
+        <item><widget class="QLabel" name="lt1"><property name="text"><string>TOTAL PERSONAL</string></property><property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property></widget></item>
+
+        <item><widget class="QLabel" name="lbl_kpi_total"><property name="font"><font><pointsize>22</pointsize><bold>true</bold></font></property><property name="text"><string>0</string></property><property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property></widget></item>
+
+       </layout>
+
+      </widget>
+
+     </item>
+
+     <item>
+
+      <widget class="QFrame" name="card_activos">
+
+       <property name="frameShape"><enum>QFrame::Shape::StyledPanel</enum></property>
+
+       <layout class="QVBoxLayout" name="vl_k2">
+
+        <item><widget class="QLabel" name="lt2"><property name="text"><string>PERSONAL ACTIVO</string></property><property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property></widget></item>
+
+        <item><widget class="QLabel" name="lbl_kpi_activos"><property name="font"><font><pointsize>22</pointsize><bold>true</bold></font></property><property name="styleSheet"><string>color: #2E7D32;</string></property><property name="text"><string>0</string></property><property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property></widget></item>
+
+       </layout>
+
+      </widget>
+
+     </item>
+
+     <item>
+
+      <widget class="QFrame" name="card_inactivos">
+
+       <property name="frameShape"><enum>QFrame::Shape::StyledPanel</enum></property>
+
+       <layout class="QVBoxLayout" name="vl_k3">
+
+        <item><widget class="QLabel" name="lt3"><property name="text"><string>PERSONAL INACTIVO</string></property><property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property></widget></item>
+
+        <item><widget class="QLabel" name="lbl_kpi_inactivos"><property name="font"><font><pointsize>22</pointsize><bold>true</bold></font></property><property name="styleSheet"><string>color: #757575;</string></property><property name="text"><string>0</string></property><property name="alignment"><set>Qt::AlignmentFlag::AlignCenter</set></property></widget></item>
+
+       </layout>
+
+      </widget>
+
+     </item>
+
+    </layout>
+
+   </item>
+
+   <item>
+
+    <layout class="QHBoxLayout" name="hl_graficos">
+
+     <item><widget class="QFrame" name="frame_grafico_estado"><property name="frameShape"><enum>QFrame::Shape::StyledPanel</enum></property></widget></item>
+
+     <item><widget class="QFrame" name="frame_grafico_turnos"><property name="frameShape"><enum>QFrame::Shape::StyledPanel</enum></property></widget></item>
+
+    </layout>
+
+   </item>
+
+  </layout>
+
+ </widget>
+
+ <resources/>
+
+ <connections/>
+
+</ui>
